@@ -44,3 +44,17 @@ nix develop -c uv run python src/evaluate.py data/diabetic_data.csv
 
 Reporta AUC-PR, AUC-ROC y recall, con línea base de prevalencia, con partición
 por paciente (GroupShuffleSplit y GroupKFold sobre `patient_nbr`).
+
+## Resultados (src/evaluate.py, XGBoost, 99.343 encuentros / 69.990 pacientes)
+
+Se excluyen altas por fallecimiento/hospicio. Prevalencia (línea base de AUC-PR): 0,114.
+
+| Partición | AUC-PR | AUC-ROC | recall@0.5 |
+|---|---|---|---|
+| Aleatoria por encuentro (con fuga; 6.798 pacientes en train y test) | 0,2021 | 0,6317 | 0,4892 |
+| GroupShuffleSplit 80/20 por paciente | 0,1948 | 0,6273 | 0,4810 |
+| GroupKFold(5) por paciente, media (std) | 0,1971 (0,0039) | 0,6311 (0,0052) | 0,4862 (0,0058) |
+
+El AUC-PR sin fuga (~0,20) es ~1,7x la prevalencia: señal débil pero real. La fuga
+inflaba levemente las métricas. El recall usa umbral 0,5 con `scale_pos_weight`;
+no se ha ajustado el umbral.

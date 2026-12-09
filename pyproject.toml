@@ -1,0 +1,14 @@
+[project]
+name = "readmitted-patients-prediction"
+version = "0.1.0"
+description = "Predicción de readmisión < 30 días (Diabetes 130-US hospitals)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "xgboost",
+]
+
+[tool.uv]
+package = false
